@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    height: 100%;
+    background-color: #1C0F0A;
+    color: #F5DEB3;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  #root {
+    height: 100%;
+  }
+}
+
+@layer components {
+  /* Primary amber pill button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-bold font-display px-8 py-4 rounded-full select-none transition-transform duration-150 active:scale-95;
+    background: linear-gradient(135deg, #D4893A, #E8A84E);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(212, 137, 58, 0.4);
+  }
+
+  /* Back button (top-left) */
+  .btn-back {
+    @apply flex items-center gap-2 text-warm-muted font-display text-sm font-medium select-none transition-opacity active:opacity-60 p-1;
+  }
+
+  /* Dark card (dashboard widgets) */
+  .card-dark {
+    @apply bg-brown-card rounded-2xl p-4;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Scalloped cream card – uses a custom SVG-based mask set via inline style */
+  .card-cream {
+    @apply bg-cream rounded-3xl p-6;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Full-screen page wrapper (linear flow pages – no internal scroll) */
+  .page-screen {
+    @apply w-full flex flex-col bg-brown-base;
+    min-height: 100dvh;
+  }
+
+  /* Scrollable page wrapper (home + explore pages) */
+  .page-scroll {
+    @apply w-full flex flex-col bg-brown-base pb-8;
+    min-height: 100dvh;
+  }
+
+  /* Explore sub-page header (back + title) */
+  .explore-header {
+    @apply flex items-center gap-3 px-5 pt-14 pb-4;
+  }
+}
+
+/* Equalizer bar delays */
+.eq-bar:nth-child(1) { animation-delay: 0s; }
+.eq-bar:nth-child(2) { animation-delay: 0.15s; }
+.eq-bar:nth-child(3) { animation-delay: 0.3s; }
+.eq-bar:nth-child(4) { animation-delay: 0.1s; }
+.eq-bar:nth-child(5) { animation-delay: 0.25s; }
+.eq-bar:nth-child(6) { animation-delay: 0.05s; }
+.eq-bar:nth-child(7) { animation-delay: 0.2s; }
+.eq-bar:nth-child(8) { animation-delay: 0.35s; }
